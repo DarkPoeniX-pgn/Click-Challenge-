@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klick-Challenge</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin: 0;
+    text-align: center;
+  }
+  h1 { font-size: 2.5rem; margin-bottom: 10px; }
+  #counter { font-size: 5rem; margin: 20px; }
+  #timer { font-size: 1.5rem; margin: 10px; }
+  button {
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #fa709a;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 15px;
+  }
+  .back-btn {
+    margin-top: 30px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #fa709a;
+    text-decoration: none;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <h1>🖱️ Klick-Challenge</h1>
+  <div id="counter">0</div>
+  <div id="timer">Zeit: 10s</div>
+  <button onclick="start()">Starten</button>
+  <button onclick="clickCount()" id="clickBtn" disabled>Klicken!</button>
+  <a href="https://DarkPoeniX-pgn.github.io/Spielewelt-/" class="back-btn">← Zurück zur Auswahl</a>
+
+<script>
+let count = 0;
+let timeLeft = 10;
+let running = false;
+let interval;
+
+function start() {
+  if (running) return;
+  count = 0;
+  timeLeft = 10;
+  running = true;
+  document.getElementById('counter').textContent = 0;
+  document.getElementById('timer').textContent = 'Zeit: 10s';
+  document.getElementById('clickBtn').disabled = false;
+
+  interval = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timer').textContent = 'Zeit: ' + timeLeft + 's';
+    if (timeLeft <= 0) {
+      clearInterval(interval);
+      running = false;
+      document.getElementById('clickBtn').disabled = true;
+      alert('Fertig! Du hast ' + count + ' mal geklickt.');
+    }
+  }, 1000);
+}
+
+function clickCount() {
+  if (!running) return;
+  count++;
+  document.getElementById('counter').textContent = count;
+}
+</script>
+</body>
+</html>
